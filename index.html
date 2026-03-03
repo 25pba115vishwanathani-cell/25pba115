@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Clean ERP Management System</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- LOGIN -->
+    <main id="login" class="login" aria-label="Login screen">
+      <section class="login__card" aria-label="Login card">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true">SC</div>
+          <div class="brand__text">
+            <div class="brand__name">SMART CLEAN ERP MANAGEMENT SYSTEM</div>
+            <div class="brand__tag">
+              Efficient Staff Management | Cleaning Schedule | Leave & Document Control System
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <form id="login-form" class="form" autocomplete="on">
+          <label class="field">
+            <span class="field__label">Username</span>
+            <input
+              id="login-username"
+              class="field__input"
+              name="username"
+              required
+              autocomplete="username"
+              placeholder="e.g., praveen"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Password</span>
+            <input
+              id="login-password"
+              class="field__input"
+              name="password"
+              required
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••"
+            />
+          </label>
+
+          <button class="btn btn--primary" type="submit">Login</button>
+
+          <div class="login__links">
+            <button class="link" type="button" id="btn-forgot">Forget Password?</button>
+            <button class="link" type="button" id="btn-help">Help</button>
+          </div>
+
+          <div id="login-error" class="error" role="alert" aria-live="polite"></div>
+        </form>
+
+        <div class="login__footer">
+          <div class="muted">One System. Total Control. Smart Workforce Management.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- APP -->
+    <div id="app" class="app" hidden>
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__top">
+          <div class="sidebar__brand">
+            <div class="sidebar__logo" aria-hidden="true">ERP</div>
+            <div class="sidebar__title">
+              <div class="sidebar__name">B2 PASANGA CLEANING</div>
+              <div class="sidebar__tag">ERP Portal</div>
+            </div>
+          </div>
+
+          <nav class="nav" aria-label="Modules">
+            <button class="nav__item is-active" type="button" data-view="cleaning">
+              <span class="nav__icon" aria-hidden="true">🧹</span>
+              <span class="nav__text">Cleaning Process</span>
+            </button>
+            <button class="nav__item" type="button" data-view="leave">
+              <span class="nav__icon" aria-hidden="true">📝</span>
+              <span class="nav__text">Leave</span>
+            </button>
+            <button class="nav__item" type="button" data-view="files">
+              <span class="nav__icon" aria-hidden="true">📂</span>
+              <span class="nav__text">File Upload</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar__bottom">
+          <button class="btn btn--ghost btn--full" type="button" id="btn-change-password">Change Password</button>
+          <button class="btn btn--danger btn--full" type="button" id="btn-logout">Logout</button>
+        </div>
+      </aside>
+
+      <section class="main" aria-label="Main content">
+        <header class="topbar" aria-label="Top bar">
+          <div class="topbar__left">
+            <div class="topbar__title">SMART CLEAN ERP MANAGEMENT SYSTEM</div>
+            <div class="topbar__subtitle" id="topbar-subtitle">
+              Efficient Staff Management | Cleaning Schedule | Leave & Document Control System
+            </div>
+          </div>
+
+          <div class="topbar__right">
+            <div class="pill" id="pill-role">Role</div>
+            <button class="profile" type="button" id="btn-profile" aria-label="Profile">
+              <img id="profile-photo" alt="Profile photo" />
+              <span id="profile-name"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Right corner tabs (quick access) -->
+        <div class="corner-tabs" aria-label="Quick tabs">
+          <button class="corner-tabs__btn" type="button" data-view="cleaning" title="Cleaning Process">🧹</button>
+          <button class="corner-tabs__btn" type="button" data-view="leave" title="Leave">📝</button>
+          <button class="corner-tabs__btn" type="button" data-view="files" title="File Upload">📂</button>
+        </div>
+
+        <div class="content">
+          <div class="grid">
+            <section class="panel" aria-label="Module content">
+              <div class="panel__header">
+                <h2 class="panel__title" id="view-title">Cleaning Process</h2>
+                <div class="panel__tools" id="view-tools"></div>
+              </div>
+              <div class="panel__body" id="view-root"></div>
+            </section>
+
+            <aside class="profile-card" aria-label="Member profile">
+              <div class="profile-card__header">
+                <img id="side-photo" alt="Member photo" />
+                <div>
+                  <div class="profile-card__name" id="side-name">—</div>
+                  <div class="profile-card__role" id="side-role">—</div>
+                </div>
+              </div>
+
+              <div class="profile-card__meta">
+                <div class="meta-row"><span>Contact</span><strong id="side-contact">—</strong></div>
+                <div class="meta-row"><span>Joining Date</span><strong id="side-join">—</strong></div>
+                <div class="meta-row"><span>Username</span><strong id="side-username">—</strong></div>
+              </div>
+
+              <div class="profile-card__note">
+                <div class="profile-card__note-title">Welcome</div>
+                <p class="profile-card__note-text">
+                  Welcome to Smart Clean ERP System. This portal helps you manage cleaning schedules, apply leave, and
+                  upload official documents easily. Please follow company rules and update your work status regularly.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal" id="modal" hidden aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal__header">
+          <h3 class="modal__title" id="modal-title">Modal</h3>
+          <button class="icon-btn" type="button" aria-label="Close" data-close="true">×</button>
+        </div>
+        <div class="modal__body" id="modal-body"></div>
+        <div class="modal__footer" id="modal-footer"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
